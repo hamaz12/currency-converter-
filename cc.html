@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Currency Converter</title>
+    <link rel="stylesheet" href="cc 2.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="bg-elements">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-exchange-alt"></i> Global Currency Converter</h1>
+            <p class="subtitle">Real-time exchange rates with smooth animations</p>
+        </header>
+
+        <main>
+            <!-- Converter Card with flip animation -->
+            <div class="converter-card">
+                <!-- Front side of the card -->
+                <div class="card-face card-front">
+                    <div class="input-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" placeholder="Enter amount" value="1" min="0">
+                    </div>
+
+                    <div class="currency-selectors">
+                        <div class="selector">
+                            <label for="from-currency">From</label>
+                            <select id="from-currency">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+
+                        <button id="swap-currencies" class="swap-btn" aria-label="Swap currencies">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+
+                        <div class="selector">
+                            <label for="to-currency">To</label>
+                            <select id="to-currency">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="result-container">
+                        <div id="result" class="result">1 USD = 0.85 EUR</div>
+                        <div id="rate-info" class="rate-info">Loading current rate...</div>
+                    </div>
+
+                    <button id="convert-btn" class="convert-btn">Convert</button>
+                </div>
+
+                <!-- Back side of the card (visible after conversion) -->
+                <div class="card-face card-back">
+                    <div class="conversion-result">
+                        <div id="converted-amount" class="big-number">0.85</div>
+                        <div id="conversion-text" class="conversion-text">1 USD = 0.85 EUR</div>
+                    </div>
+                    <button id="back-btn" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> New Conversion
+                    </button>
+                    <div class="last-updated" id="last-updated">Rates updated: Just now</div>
+                </div>
+            </div>
+
+            <!-- Additional Info Section -->
+            <div class="info-section">
+                <div class="info-card">
+                    <i class="fas fa-sync-alt spin"></i>
+                    <h3>Real-time Rates</h3>
+                    <p>Our converter uses live exchange rates updated every hour.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>160+ Currencies</h3>
+                    <p>Convert between all major world currencies and cryptocurrencies.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Historical Data</h3>
+                    <p>Coming soon: View historical exchange rate trends.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data provided by <a href="https://exchangerate-api.com" target="_blank">ExchangeRate-API</a></p>
+            <p class="disclaimer">Rates are for informational purposes only and may differ from actual transaction rates.</p>
+        </footer>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Fetching latest exchange rates...</p>
+    </div>
+
+    <script src="cc 3.js"></script>
+</body>
+</html>
