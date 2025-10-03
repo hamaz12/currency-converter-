@@ -19,7 +19,7 @@ public class AppFirebaseMessagingService extends FirebaseMessagingService {
         super.onMessageReceived(message);
         createChannel();
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle(message.getNotification() != null ? message.getNotification().getTitle() : "Update")
                 .setContentText(message.getNotification() != null ? message.getNotification().getBody() : "New event")
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT);
